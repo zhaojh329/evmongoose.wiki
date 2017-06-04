@@ -31,7 +31,8 @@ Init mgr context, return a handle
 ## bind
 Listens for the specified address, can plain tcp or http or https.
 
-	mgr:bind("8000", ev_handle, {document_root = "."})
+	mgr:bind("8000", ev_handle)
+	mgr:bind("8000", ev_handle, {document_root = "/www"})
 	mgr:bind("8000", ev_handle, {ssl_cert = "server.pem", ssl_key = "server.key", document_root = "."})
 	
 ## connect_http
