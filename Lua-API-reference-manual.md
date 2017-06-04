@@ -12,9 +12,14 @@ Init mgr context, return a handle
 ## bind
 Listens for the specified address, can plain udp, plain tcp, or http or https.
 
-	mgr:bind("8000", ev_handle)	--an tcp server
-	mgr:bind("8000", ev_handle, {proto = "http", document_root = "/www"})	--an http server
-	mgr:bind("8000", ev_handle, {proto = "http", ssl_cert = "server.pem", ssl_key = "server.key", document_root = "."}) --an https server
+	--an tcp server
+	mgr:bind("8000", ev_handle)
+	
+	--an http server
+	mgr:bind("8000", ev_handle, {proto = "http", document_root = "/www"})
+	
+	--an https server
+	mgr:bind("8000", ev_handle, {proto = "http", ssl_cert = "server.pem", ssl_key = "server.key", document_root = "."})
 	
 ## connect_http
 connect to http or https server
