@@ -6,6 +6,12 @@ Init mgr context, return a handle
 
 	local ev = require("ev")
 	local evmongoose = require("evmongoose")
+	
+	--use default loop
+	local loop = ev.Loop.default
+	local mgr = evmongoose.init()
+	
+	--use alloced loop
 	local loop = ev.Loop.new()
 	local mgr = evmongoose.init(loop)
 	
