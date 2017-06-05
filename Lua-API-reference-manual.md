@@ -65,7 +65,43 @@ They are "nc", "event", "msg". "nc" is used to identify each connection, "event"
 * MG_EV_MQTT_CONNACK_BAD_AUTH
 * MG_EV_MQTT_CONNACK_NOT_AUTHORIZED
 
+## print
+send data to http client
+	
+	mgr:print(nc, "test")
+
+## print_http_chunk
+Sends a HTTP chunk http client.
+
+	mgr:print_http_chunk(nc, "test")
+	mgr:print_http_chunk(nc, "")
+	
 ## http_send_redirect
 Sends a redirect response.
 
 	mgr:http_send_redirect(nc, 301, "http://www.baidu.com")
+	
+## send_websocket_frame
+Send WebSocket frame to the remote end
+	
+	mgr:send_websocket_frame(nc, "I is evmg")
+	
+## send
+Sends data to the connection.
+
+	mgr:send(nc, data)
+
+## set_protocol_mqtt
+
+
+## mqtt_subscribe
+Subscribes to a bunch of topics.
+
+	local topic = "evmongoose"
+	local msg_id = 12
+	mgr:mqtt_subscribe(nc, topic, msg_id);
+
+## mqtt_publish
+Publishes a message to a given topic. 
+	
+	mgr:mqtt_publish(nc, "test", "12345678")
