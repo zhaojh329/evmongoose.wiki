@@ -64,3 +64,8 @@ They are "nc", "event", "msg". "nc" is used to identify each connection, "event"
 * MG_EV_MQTT_CONNACK_SERVER_UNAVAILABLE
 * MG_EV_MQTT_CONNACK_BAD_AUTH
 * MG_EV_MQTT_CONNACK_NOT_AUTHORIZED
+
+## http_send_redirect
+Sends a redirect response.
+
+	mgr:http_send_redirect(nc, 301, "http://www.baidu.com")
